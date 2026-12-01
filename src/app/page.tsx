@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import './home.css';
+import './app.css';
 
 const symbols = {
   book: (
@@ -45,26 +45,26 @@ function Icon({ name }: { name: keyof typeof symbols }) {
 
 export default function Home() {
   return (
-    <div className="home-page">
-      <main className="home-content">
+    <div className="app-page">
+      <main className="app-content">
         <h1>CalmDrip</h1>
-        <nav aria-label="レシピメニュー" className="home-menu">
+        <nav aria-label="レシピメニュー" className="app-menu">
           {(
             [
               ['clock', '最後に使用したレシピ'],
               ['star', 'お気に入り'],
             ] as const
           ).map(([icon, label]) => (
-            <button key={icon} type="button" disabled className="home-row">
-              <span className="home-tile">
+            <button key={icon} type="button" disabled className="app-row">
+              <span className="app-tile">
                 <Icon name={icon} />
               </span>
               <span>{label}</span>
               <small>準備中</small>
             </button>
           ))}
-          <Link href="/recipes" className="home-row">
-            <span className="home-tile">
+          <Link href="/recipes" className="app-row">
+            <span className="app-tile">
               <Icon name="book" />
             </span>
             <span>レシピ</span>
@@ -72,7 +72,7 @@ export default function Home() {
           </Link>
         </nav>
       </main>
-      <nav aria-label="メインメニュー" className="home-tabs">
+      <nav aria-label="メインメニュー" className="app-tabs">
         <Link href="/" aria-label="レシピ" title="レシピ" aria-current="page">
           <Icon name="book" />
         </Link>
