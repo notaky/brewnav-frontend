@@ -74,6 +74,36 @@ export default function RecipePage() {
       {recipe ? (
         <>
           <p className="description">{recipe.description}</p>
+          <dl className="amounts">
+            <div>
+              <dt>豆の量</dt>
+              <dd>{recipe.coffee_amount} g</dd>
+            </div>
+            <div>
+              <dt>お湯の量</dt>
+              <dd>
+                {recipe.steps.reduce((sum, s) => sum + s.water_amount, 0)} ml
+              </dd>
+            </div>
+          </dl>
+          {recipe.preparation && (
+            <section className="panel">
+              <h2>準備</h2>
+              <p>{recipe.preparation}</p>
+            </section>
+          )}
+          <h2>抽出工程</h2>
+          <ol className="steps">
+            {recipe.steps.map((s, i) => (
+              <li key={i}>
+                <strong>ステップ {i + 1}</strong>
+                <p>
+                  {s.duration} 秒 · 注湯 {s.water_amount} ml
+                </p>
+                {s.memo && <p>{s.memo}</p>}
+              </li>
+            ))}
+          </ol>
           <dialog
             ref={dialog}
             className="delete-confirmation"
