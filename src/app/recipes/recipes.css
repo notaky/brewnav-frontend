@@ -1,3 +1,4 @@
+/* 全画面共通｜本文の折り返し、見出し、改行 */
 .recipe-content {
   overflow-wrap: anywhere;
 }
@@ -9,6 +10,18 @@
 .recipe-content p {
   white-space: pre-wrap;
 }
+
+/* 全画面共通｜エラーメッセージの文字色 */
+.recipe-content :is(.danger-text, [role='alert']) {
+  color: var(--danger);
+}
+
+/* 全画面共通｜フォーカス移動時に操作対象が固定ツールバーに隠れないようにする余白 */
+.recipe-content :is(input, textarea, button, a) {
+  scroll-margin-block-start: calc(var(--toolbar-height) + 0.5rem);
+}
+
+/* 全画面共通｜ボタンの基本形と、保存・抽出開始などの主要ボタン */
 .recipe-content .buttons {
   display: flex;
   align-items: center;
@@ -18,6 +31,7 @@
   margin-bottom: 1.5rem;
 }
 
+/* 全画面共通｜固定ツールバーの位置と高さを決め、本文の上に表示スペースを確保 */
 .app-content.recipe-content {
   --toolbar-top: calc(env(safe-area-inset-top) + 0.5rem);
   --toolbar-height: calc(var(--toolbar-top) + 2.75rem + 0.5rem);
@@ -25,7 +39,7 @@
   padding-block-start: calc(var(--toolbar-height) + 0.25rem);
 }
 
-/* 画面上部のツールバーのスタイル */
+/* 全画面共通（RecipeToolbar）｜上部の戻るボタン、一覧の追加ボタン、詳細の3点ボタン */
 .recipe-toolbar {
   position: fixed;
   z-index: 3;
@@ -55,15 +69,144 @@
   width: 1.25rem;
   height: 1.25rem;
 }
-.recipe-toolbar .toolbar-icon:hover,
-.recipe-content .action-list :is(a, button):hover {
+.recipe-toolbar .toolbar-icon:hover {
   background: var(--inactive);
 }
 .recipe-toolbar .toolbar-icon:active {
   background: var(--tint);
 }
 
-/* フォーカス移動やページ内リンク時、要素が上部ツールバーに隠れるのを防ぐ */
-.recipe-content :is(input, textarea, button, a) {
-  scroll-margin-block-start: calc(var(--toolbar-height) + 0.5rem);
+/* 全画面共通｜一覧が空のときの案内、詳細の各カード、入力フォーム、ダイアログの背景と余白 */
+.recipe-content :is(.panel, .steps, .amounts, dialog) {
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  background: var(--surface);
+}
+
+/* ダイアログ共通｜詳細の操作メニュー・削除確認と抽出タイマーの基本位置、背景、ボタン */
+.recipe-content dialog {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 2.5rem), 24rem);
+  max-height: 90dvh;
+  overflow: auto;
+  margin: auto;
+  color: var(--ink);
+}
+.recipe-content dialog p {
+  margin: 0.75rem 0 1.25rem;
+}
+.recipe-content dialog::backdrop {
+  background: #0008;
+}
+.recipe-content dialog button {
+  background: var(--inactive);
+}
+
+/* 詳細｜操作メニューと削除確認に共通する半透明のパネルと背面の暗幕 */
+.recipe-content :is(.recipe-actions, .delete-confirmation) {
+  width: min(18.75rem, calc(100% - 2rem));
+  padding: 0.8125rem;
+  border: 1px solid color-mix(in srgb, var(--surface) 75%, transparent);
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--canvas) 86%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 36px #0003;
+}
+.recipe-content :is(.recipe-actions, .delete-confirmation)::backdrop {
+  background: rgb(20 20 38 / 20%);
+}
+
+/* 詳細｜右上の3点ボタンから開く操作メニューの位置と項目の縦並び */
+.recipe-content dialog.recipe-actions {
+  inset: var(--toolbar-top) var(--toolbar-right) auto auto;
+  max-height: calc(100dvh - var(--toolbar-top) - 1rem);
+  margin: 0;
+  padding: 0;
+}
+.action-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.8125rem;
+}
+
+/* 詳細｜操作メニューと削除確認のボタンの形、無効時・ホバー時・押下時の表示 */
+.recipe-content :is(.action-list, .delete-confirmation) :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 100vmax;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.recipe-content :is(.action-list, .delete-confirmation) :disabled {
+  opacity: 0.55;
+}
+.recipe-content
+  :is(.action-list, .delete-confirmation)
+  :is(a, button:enabled):is(:hover, :active) {
+  background: var(
+    --hover-background,
+    color-mix(in srgb, var(--ink) 23%, transparent)
+  );
+}
+
+/* 詳細｜削除確認の見出し、「キャンセル」と「削除」の配置、削除確定ボタンの色 */
+.recipe-content .delete-confirmation h2 {
+  margin-top: 0.375rem;
+  font-size: 1.0625rem;
+  text-align: center;
+}
+.delete-confirmation .buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin-top: 3.375rem;
+}
+.recipe-content .delete-confirmation .confirm-delete {
+  --hover-background: #005ec4;
+  background: #006fe6;
+  color: white;
+}
+
+/* 一覧・詳細｜読み込み中の表示と、詳細の説明文・分量ラベル・工程の補足 */
+.recipe-content :is(.description, .steps p, dt, [role='status']) {
+  color: var(--muted);
+}
+
+/* 詳細・新規作成・編集｜豆とお湯の量を並べる2列のレイアウト。フォームでは時間と注湯量にも使用 */
+.recipe-content :is(.amounts, .numeric) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.recipe-content :is(.amounts dd, .numeric strong) {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 詳細｜分量カード、準備カード、抽出工程の余白とステップ間の区切り線 */
+.recipe-content .amounts {
+  margin-block: 1rem;
+}
+.recipe-content section.panel {
+  margin-bottom: 1.25rem;
+}
+.recipe-content .steps {
+  margin-top: 0.625rem;
+}
+.recipe-content .steps li + li {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--separator);
+}
+.recipe-content :is(.steps li, section.panel) p {
+  margin-top: 0.375rem;
 }
