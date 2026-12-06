@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 const symbols = {
-  book: (
-    <path d="M3 5.5c3.5-1.4 6.5-1 9 1 2.5-2 5.5-2.4 9-1v13c-3.5-1.4-6.5-1-9 1-2.5-2-5.5-2.4-9-1z M12 6.5v13" />
+  coffee: (
+    <path d="M6 3v2m4-2v2m4-2v2M3 8h14v5a7 7 0 0 1-14 0z M17 9h1.5a3 3 0 0 1 0 6H17M2 21h17" />
   ),
   clock: (
     <>
@@ -46,23 +46,43 @@ export function Icon({ name }: { name: keyof typeof symbols }) {
   );
 }
 
-export function AppTabs({ home = false }: { home?: boolean }) {
+export function AppTabs({
+  active,
+}: {
+  active: 'home' | 'recipes' | 'history' | 'hub';
+}) {
   return (
     <nav aria-label="メインメニュー" className="app-tabs">
       <Link
         href="/"
         aria-label="レシピ"
         title="レシピ"
-        aria-current={home ? 'page' : 'location'}
+        aria-current={
+          active === 'home'
+            ? 'page'
+            : active === 'recipes'
+              ? 'location'
+              : undefined
+        }
       >
-        <Icon name="book" />
+        <Icon name="coffee" />
       </Link>
-      <button type="button" aria-label="履歴" title="履歴" disabled>
+      <Link
+        href="/history"
+        aria-label="履歴"
+        title="履歴"
+        aria-current={active === 'history' ? 'page' : undefined}
+      >
         <Icon name="clock" />
-      </button>
-      <button type="button" aria-label="その他" title="その他" disabled>
+      </Link>
+      <Link
+        href="/hub"
+        aria-label="設定"
+        title="設定"
+        aria-current={active === 'hub' ? 'page' : undefined}
+      >
         <Icon name="more" />
-      </button>
+      </Link>
     </nav>
   );
 }

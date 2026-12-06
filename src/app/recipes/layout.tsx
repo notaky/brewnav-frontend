@@ -8,7 +8,7 @@ export default function RecipesLayout({
   return (
     <div className="app-page">
       <main className="app-content recipe-content">{children}</main>
-      <AppTabs />
+      <AppTabs active="recipes" />
     </div>
   );
 }

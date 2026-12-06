@@ -28,7 +28,7 @@ export default function RecipesPage() {
             <li key={r.id}>
               <Link className="app-row" href={'/recipes/' + r.id}>
                 <span className="app-tile">
-                  <Icon name="book" />
+                  <Icon name="coffee" />
                 </span>
                 <span>{r.name}</span>
                 <Icon name="chevron" />
