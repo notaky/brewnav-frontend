@@ -13,6 +13,7 @@ import {
   toggle,
   type Clock,
 } from '@/lib/extraction';
+import { useStepSound } from './use-step-sound';
 import './extraction.css';
 
 export default function ExtractionPage() {
@@ -35,6 +36,7 @@ export default function ExtractionPage() {
 function Extraction({ recipe }: { recipe: Recipe }) {
   const [clock, setClock] = useState<Clock | null>(null);
   const current = clock && currentStep(recipe.steps, clock.elapsed);
+  const enableSound = useStepSound(current?.index);
   const paused = clock?.lastTick === null;
   const running = !!current && !paused;
   const total = recipe.steps.reduce((sum, step) => sum + step.duration, 0);
@@ -51,6 +53,7 @@ function Extraction({ recipe }: { recipe: Recipe }) {
 
   function handleClick() {
     const now = performance.now();
+    if ((!clock || paused) && recipe.steps.length > 1) enableSound();
     setClock((previous) =>
       previous ? toggle(previous, now) : { elapsed: 0, lastTick: now }
     );
