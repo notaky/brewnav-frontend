@@ -1,0 +1,81 @@
+.recipe-content:has(.extraction) {
+  display: flex;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+.recipe-content:has(.extraction) + .app-tabs {
+  display: none;
+}
+.extraction {
+  flex: 1;
+  min-width: 0;
+  height: calc(
+    100dvh - var(--toolbar-height) - 0.25rem -
+      max(1.5rem, env(safe-area-inset-bottom))
+  );
+  min-height: 14rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: clamp(0.5rem, 5dvh, 3rem);
+}
+.extraction .extraction-title {
+  position: fixed;
+  z-index: 4;
+  top: var(--toolbar-top);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.0625rem;
+  line-height: 2.75rem;
+  letter-spacing: normal;
+}
+.extraction-panel {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+  text-align: center;
+}
+.extraction-panel > * {
+  margin-block: auto;
+}
+.extraction .preparation {
+  text-align: start;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.extraction-step {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 4dvh, 2rem);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.extraction-step h2 {
+  font-size: inherit;
+}
+.step-progress {
+  display: grid;
+  place-items: center;
+  width: min(100%, clamp(8rem, 22dvh, 13rem));
+  aspect-ratio: 1;
+  font-weight: 600;
+}
+.step-progress > * {
+  grid-area: 1 / 1;
+}
+.step-progress svg {
+  width: 100%;
+}
+.step-progress span {
+  max-width: 80%;
+}
+.extraction-total {
+  font-size: 1rem;
+}
+.extraction-done {
+  font-size: 1.75rem;
+  font-weight: 500;
+}
