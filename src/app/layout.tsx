@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Brew Nav',
+  title: 'BrewNav',
   description: 'レシピに沿ってハンドドリップの抽出工程を案内します。',
 };
 
