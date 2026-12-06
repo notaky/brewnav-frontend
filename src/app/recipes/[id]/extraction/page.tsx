@@ -13,6 +13,7 @@ import {
   toggle,
   type Clock,
 } from '@/lib/extraction';
+import './extraction.css';
 
 export default function ExtractionPage() {
   const { id } = useParams<{ id: string }>();
@@ -54,21 +55,24 @@ function Extraction({ recipe }: { recipe: Recipe }) {
       previous ? toggle(previous, now) : { elapsed: 0, lastTick: now }
     );
   }
+
   return (
     <>
-      <h1>
+      <h1 className="extraction-title">
         {!clock ? '準備' : current ? '抽出' : '完了'}
       </h1>
       <div
+        className="extraction-panel"
         key={current?.index ?? (clock ? 'done' : 'preparation')}
       >
         {!clock ? (
-          <p>
+          <p className="preparation">
             {recipe.preparation?.trim() ||
               '抽出の準備ができたら、次に進んでください。'}
           </p>
         ) : current && step ? (
-          <div>
+          <div className="extraction-step">
+            <Progress seconds={current.seconds} duration={step.duration} />
             <div>
               <h2>
                 ステップ {current.index + 1}/{recipe.steps.length}
@@ -80,16 +84,16 @@ function Extraction({ recipe }: { recipe: Recipe }) {
                     : '注がずに待ちます。')}
               </p>
             </div>
-            <p>
+            <p className="extraction-total">
               総経過時間　{formatTime(clock.elapsed / 1000)} /{' '}
               {formatTime(total)}
             </p>
           </div>
         ) : (
-          <p>抽出完了</p>
+          <p className="extraction-done">抽出完了</p>
         )}
       </div>
-      <span aria-live="polite" aria-atomic="true">
+      <span className="sr-only" aria-live="polite" aria-atomic="true">
         {current && step
           ? `ステップ ${current.index + 1}、注湯 ${step.water_amount} ml。${step.memo ?? ''}`
           : clock
@@ -111,5 +115,48 @@ function Extraction({ recipe }: { recipe: Recipe }) {
         </button>
       )}
     </>
-  )
+  );
+}
+
+function Progress({
+  seconds,
+  duration,
+}: {
+  seconds: number;
+  duration: number;
+}) {
+  const elapsed = Math.floor(seconds);
+  return (
+    <div
+      className="step-progress"
+      role="progressbar"
+      aria-label="ステップの経過時間"
+      aria-valuemin={0}
+      aria-valuemax={duration}
+      aria-valuenow={elapsed}
+      aria-valuetext={`${duration}秒中${elapsed}秒`}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 100"
+        fill="none"
+        strokeWidth="3.5"
+      >
+        <circle cx="50" cy="50" r="47" stroke="var(--separator)" />
+        <circle
+          cx="50"
+          cy="50"
+          r="47"
+          stroke="currentColor"
+          pathLength="1"
+          strokeDasharray="1"
+          strokeDashoffset={1 - seconds / duration}
+          transform="rotate(-90 50 50)"
+        />
+      </svg>
+      <span>
+        {elapsed} / {duration}
+      </span>
+    </div>
+  );
 }
