@@ -22,6 +22,7 @@ const symbols = {
   ),
   back: <path d="m15 5-7 7 7 7" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  pause: <path d="M9 6v12M15 6v12" strokeWidth="3" />,
   play: <path d="m8 5 11 7-11 7z" fill="currentColor" />,
   chevron: <path d="m9 5 7 7-7 7" />,
 };
