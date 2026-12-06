@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <div className="app-page">
       <main className="app-content">
-        <h1>CalmDrip</h1>
+        <h1>Brew Nav</h1>
         <nav aria-label="レシピメニュー" className="app-menu">
           {(
             [
