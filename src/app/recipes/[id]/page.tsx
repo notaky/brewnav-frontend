@@ -104,6 +104,15 @@ export default function RecipePage() {
               </li>
             ))}
           </ol>
+          <div className="extraction-start">
+            <Link
+              className="primary brew-action"
+              href={`/recipes/${id}/extraction`}
+            >
+              <Icon name="play" />
+              抽出開始
+            </Link>
+          </div>
           <dialog
             ref={dialog}
             className="delete-confirmation"
