@@ -122,7 +122,7 @@
 
 /* 一覧・詳細｜読み込み中の表示と、詳細の説明文・分量ラベル・工程の補足 */
 .recipe-content :is(.description, .steps p, dt, [role='status']) {
-  color: var(--muted);
+  color: var(--ink);
 }
 
 /* 詳細・新規作成・編集｜豆とお湯の量を並べる2列のレイアウト。フォームでは時間と注湯量にも使用 */
