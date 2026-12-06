@@ -23,14 +23,14 @@ export default function Home() {
           ))}
           <Link href="/recipes" className="app-row">
             <span className="app-tile">
-              <Icon name="book" />
+              <Icon name="coffee" />
             </span>
             <span>レシピ</span>
             <Icon name="chevron" />
           </Link>
         </nav>
       </main>
-      <AppTabs home />
+      <AppTabs active="home" />
     </div>
   );
 }
