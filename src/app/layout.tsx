@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'CalmDrip',
-  description: 'ハンドドリップのレシピと抽出工程を記録します。',
+  title: 'BrewNav',
+  description: 'レシピに沿ってハンドドリップの抽出工程を案内します。',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
